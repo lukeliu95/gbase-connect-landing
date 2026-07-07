@@ -1,0 +1,97 @@
+/*
+ * Design tokens · gbase-connect-landing
+ * Source of truth: docs/design/design-tokens.json (Mia · design)
+ * Contrast fixes applied per docs/design/review/alan-signoff.md (Alan · Stage E.3 signoff):
+ *   1. foreground.faint #9ca3af (~2.5:1 on white) -> #6b7280 (~4.8:1, passes AA)
+ *   2. legacy hardcoded #b9bbc2 (~1.9:1) retired entirely, replaced by --gb-fg-faint (#6b7280)
+ *      -- neither #9ca3af nor #b9bbc2 may be used for text anywhere in this project.
+ *   3. CTA button default background #f72a48 (white text ~3.9:1, fails AA)
+ *      -> --gb-cta-bg: #e01e3b (~4.75:1, passes AA); hover/pressed -> --gb-cta-hover: #c81f39
+ *      (deeper shade + shadow/lift, no longer relying on the default/hover pair alone to
+ *      communicate interaction state). The same white-on-red pattern also existed on the
+ *      Flow "customer" role badge; fixed with the same --gb-cta-bg token (same bug class,
+ *      not a new design decision).
+ * Do not hardcode color / spacing / font-size values in component CSS -- add a token here.
+ */
+:root {
+  /* ---- Brand red: kept ONLY for the 7 allowed decorative/non-contrast-critical
+     positions (underline accents, focus ring, required-field asterisk, role legend chip) ---- */
+  --gb-primary: #f72a48;
+  --gb-primary-soft-tint: #fef1f3;
+  --gb-primary-focus-ring: rgba(247, 42, 72, 0.1);
+  --gb-primary-shadow: rgba(247, 42, 72, 0.22);
+
+  /* ---- CTA-specific tokens (contrast-corrected per alan-signoff.md) ---- */
+  --gb-cta-bg: #e01e3b;
+  --gb-cta-hover: #c81f39;
+  --gb-cta-shadow: rgba(200, 31, 57, 0.28);
+
+  /* ---- Foreground ---- */
+  --gb-fg: #232325;
+  --gb-fg-body: #333639;
+  --gb-fg-subtle: #6b7280;
+  --gb-fg-faint: #6b7280; /* was #9ca3af pre-signoff; unified with --gb-fg-subtle, AA-safe on white */
+  --gb-fg-icon: #55575e;
+  --gb-on-dark: #ffffff;
+  --gb-on-dark-muted: #9ca3af; /* AA-safe (~6.9:1) on --gb-dark-bg; distinct context from faint-on-white */
+  --gb-on-dark-subtle: #9ca3af; /* AA-safe on dark bg, used where #6b7280-on-dark previously failed (~3.7:1) */
+  --gb-on-dark-link: #d1d5db;
+
+  /* ---- Semantic ---- */
+  --gb-success: #18a058;
+  --gb-error: #d03050;
+
+  /* ---- Surface ---- */
+  --gb-bg: #ffffff;
+  --gb-bg-soft: #fafafb;
+  --gb-bg-neutral-tint: #f4f4f5;
+  --gb-bg-dark: #18181b;
+
+  /* ---- Border ---- */
+  --gb-border: #e5e5e8;
+  --gb-border-strong: #e0e0e6;
+  --gb-border-hover: #232325;
+
+  /* ---- Radius ---- */
+  --gb-radius-btn: 10px;
+  --gb-radius-card: 14px;
+  --gb-radius-xl: 20px;
+  --gb-radius-pill: 999px;
+
+  /* ---- Typography ---- */
+  --gb-font-jp: 'Noto Sans JP', sans-serif;
+  --gb-font-latin: 'Plus Jakarta Sans', sans-serif;
+  --gb-font-stack: 'Plus Jakarta Sans', 'Noto Sans JP', sans-serif;
+
+  /* ---- Spacing scale ---- */
+  --gb-space-1: 4px;
+  --gb-space-2: 8px;
+  --gb-space-3: 12px;
+  --gb-space-4: 16px;
+  --gb-space-5: 20px;
+  --gb-space-6: 24px;
+  --gb-space-7: 32px;
+  --gb-space-8: 40px;
+  --gb-space-9: 64px;
+  --gb-space-10: 80px;
+
+  /* ---- Shadow ---- */
+  --gb-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --gb-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.06);
+  --gb-shadow-hero-card: 0 12px 32px rgba(0, 0, 0, 0.09);
+  --gb-shadow-modal: 0 12px 32px rgba(0, 0, 0, 0.16);
+
+  /* ---- Motion ---- */
+  --gb-ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --gb-duration-fast: 0.15s;
+  --gb-duration: 0.3s;
+
+  /* ---- Breakpoints (referenced via media queries, kept here for documentation) ---- */
+  --gb-bp-mobile-max: 767px;
+  --gb-bp-tablet-min: 768px;
+  --gb-bp-tablet-max: 1023px;
+  --gb-bp-desktop-min: 1024px;
+
+  /* ---- Touch target (alan-signoff: mobile lang switcher >= 40px) ---- */
+  --gb-touch-target-min: 40px;
+}

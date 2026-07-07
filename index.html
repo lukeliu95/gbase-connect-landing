@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GBaseConnect — 売り込みを、舞い込みへ。</title>
+<meta name="description" content="成果報酬型の新規開拓サービス。ターゲット像を教えるだけで、企業調査からメール配信、有効商談の直送まで。初期費用・月額固定費 ¥0。">
+<link rel="stylesheet" href="styles/tokens.css">
+<link rel="stylesheet" href="styles/main.css">
+<!-- Same web fonts as the existing GBaseGTM design system
+     (_ds/gbasegtm-design-system-.../colors_and_type.css): Plus Jakarta Sans + Noto Sans JP.
+     Loaded non-render-blocking (media="print" swap trick + noscript fallback): the Noto Sans JP
+     Google Fonts CSS pulls 40+ per-glyph-range woff2 subsets, and blocking on that badly hurt LCP
+     in perf testing (measured 8.1s LCP blocking vs 1.6s non-blocking on an identical page -- see
+     docs/02-generate/frontend-handoff-back.md §4). Body text renders in the system sans fallback
+     immediately and swaps to the web font once it arrives; no layout shift because both stacks
+     share the tokens.css font-size/line-height rules, not the font's own metrics.
+     Requires network access at runtime (font CDN only -- no app data leaves the client; this is
+     unrelated to the NFR-06 "no backend requests" rule, which is about the app's own API calls /
+     form submission). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap"></noscript>
+</head>
+<body>
+<a class="skip-link" href="#main-content" data-i18n="a11y.skipLink">Skip to main content</a>
+
+<!-- ============ HEADER ============ -->
+<header>
+  <div class="wrap bar">
+    <div class="brand">
+      <!-- PLACEHOLDER - awaiting official logo asset. REQ-A03's official 333x333 PNG source
+           is corrupted (see docs/design/handoff-to-engineering.md §0); this is Mia's temporary
+           logo-mark-substitute.png stand-in. Must be swapped before production launch. -->
+      <img src="assets/logo/logo-mark-substitute.png" data-i18n-attr="alt:logo.alt" alt="GBase Connect ロゴマーク" width="28" height="28">
+      <span class="wordmark">GBaseConnect</span>
+    </div>
+    <div class="header-right">
+      <div class="phone">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+        <div class="phone-stack">
+          <a class="label" href="tel:0335272828" style="font:700 16px 'Plus Jakarta Sans','Noto Sans JP',sans-serif;letter-spacing:.01em;">03-3527-2828</a>
+          <!-- PLACEHOLDER hours -- not in original approved copy (prototype/PDF had no stated
+               hours); added per user request to mirror clinics-cloud.com's phone+hours pattern.
+               Using a common JP business-hours convention pending the real hours from the client. -->
+          <span class="phone-hours" data-i18n="header.phoneHours">受付：平日 10:00〜18:00</span>
+        </div>
+      </div>
+      <a class="btn btn-primary btn-header" href="#gb-contact" data-i18n="header.cta">お問い合わせ</a>
+    </div>
+  </div>
+</header>
+
+<main id="main-content">
+
+<!-- ============ HERO ============ -->
+<section aria-labelledby="hero-h1">
+  <div class="wrap hero-inner">
+    <div class="hero-copy">
+      <h1 id="hero-h1" data-i18n-html="hero.h1">売り込みを、<br><span class="accent">舞い込み</span>へ。</h1>
+      <div class="hero-eyebrow" data-i18n="hero.eyebrow">FROM OUTREACH TO INBOUND</div>
+      <p class="lead" data-i18n-html="hero.lead">ターゲット像を教えていただくだけ。企業の調査からリスト作成、メールでの丁寧なアプローチまで当社がすべて実行し、<strong>「会いたい」という返信</strong>だけを御社にお届けします。</p>
+      <div class="price-row">
+        <div style="display:flex;align-items:baseline;gap:6px;">
+          <span class="price-main">¥29,800</span>
+          <span class="price-sub" data-i18n="hero.priceUnit">／ 有効商談1件（税別）</span>
+        </div>
+        <div class="divider-v" aria-hidden="true"></div>
+        <div class="price-zero" data-i18n-html="hero.zero">初期費用 <strong>¥0</strong> ・ 月額固定費 <strong>¥0</strong></div>
+      </div>
+      <div class="cta-row">
+        <a class="btn btn-primary btn-lg" href="#gb-contact">
+          <span data-i18n="hero.ctaPrimary">無料で相談する</span>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+        </a>
+        <a class="btn btn-ghost btn-lg2" href="#gb-flow" data-i18n="hero.ctaSecondary">サービスの流れを見る</a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="art-card">
+        <!-- Photo generated via gpt-image-2 (APImart, 1K, 4:5) per user direction to reference
+             clinics-cloud.com's human-photo hero treatment; see docs/design/handoff-to-engineering.md.
+             Old line-art icon kept at assets/illustrations/hero-illustration.webp for rollback. -->
+        <img src="assets/illustrations/hero-photo.jpg" data-i18n-attr="alt:hero.illustrationAlt" alt="笑顔で商談内容を確認する二人のビジネスパーソン" width="1122" height="1402" id="hero-illustration">
+      </div>
+      <div class="float-pill">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg>
+        <span data-i18n="hero.floatPill">商談を見てから、お支払い。</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STATS (REQ-D02, KEEP) ============ -->
+<div class="stats-bar">
+  <div class="wrap stats-inner">
+    <span class="stat-eyebrow" data-i18n="stats.eyebrow">実績</span>
+    <div class="stat-item"><span class="stat-num" data-i18n="stats.meetingsNum">月 20〜30件</span><span class="stat-label" data-i18n="stats.meetingsLabel">先方発の商談</span></div>
+    <div class="stat-item"><span class="stat-num" data-i18n="stats.volumeNum">1日 4,000通</span><span class="stat-label" data-i18n="stats.volumeLabel">自動配信処理量</span></div>
+  </div>
+</div>
+
+<!-- ============ WHY ============ -->
+<section aria-labelledby="why-h2">
+  <div class="wrap why-inner">
+    <div class="section-head">
+      <div class="eyebrow" data-i18n="why.eyebrow">WHY WE CAN DO IT</div>
+      <h2 class="title" id="why-h2" data-i18n="why.h2">なぜ、「会いたい」を引き出せるのか</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-card">
+        <img class="icon" src="assets/illustrations/icon-why-1-database.webp" data-i18n-attr="alt:why.card1.alt" alt="全国500万社の企業データベースを表す線画アイコン" width="48" height="48">
+        <div class="why-num" data-i18n-html="why.card1.num">500<span>万社</span></div>
+        <div class="why-sub" data-i18n="why.card1.sub">全国の企業データを網羅</div>
+        <p class="why-desc" data-i18n="why.card1.desc">自社データベースから、御社の理想の顧客像に合う企業を漏れなく探し出します。</p>
+      </div>
+      <div class="why-card">
+        <img class="icon" src="assets/illustrations/icon-why-2-signal.webp" data-i18n-attr="alt:why.card2.alt" alt="購買シグナルを検知するレーダーと上昇矢印の線画アイコン" width="48" height="48">
+        <div class="why-title-alt" data-i18n="why.card2.title">購買シグナル</div>
+        <div class="why-sub" data-i18n="why.card2.sub">「今、動いている」企業を検知</div>
+        <p class="why-desc" data-i18n="why.card2.desc">採用・調達・事業拡大などの動きを捉え、ニーズが顕在化した企業へ届けます。</p>
+      </div>
+      <div class="why-card">
+        <img class="icon" src="assets/illustrations/icon-why-3-ai-process.webp" data-i18n-attr="alt:why.card3.alt" alt="歯車とチェックマークで全工程AIを表す線画アイコン" width="48" height="48">
+        <div class="why-title-alt" data-i18n="why.card3.title">全工程 AI</div>
+        <div class="why-sub" data-i18n="why.card3.sub">調査から選別まで全自動</div>
+        <p class="why-desc" data-i18n="why.card3.desc">AIが一社ずつ調査し、御社の条件に合う理由を添えてリスト化。人手では不可能な精度と量を両立します。</p>
+      </div>
+      <div class="why-card">
+        <img class="icon" src="assets/illustrations/icon-why-4-search.webp" data-i18n-attr="alt:why.card4.alt" alt="虫眼鏡とターゲットマークで独自探索を表す線画アイコン" width="48" height="48">
+        <div class="why-title-alt" data-i18n="why.card4.title">独自探索</div>
+        <div class="why-sub" data-i18n="why.card4.sub">有効なアドレスを特定</div>
+        <p class="why-desc" data-i18n="why.card4.desc">届かないメールは送りません。独自の探索技術で、確実に届く窓口を見つけます。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DEFINITION ============ -->
+<section class="definition" aria-labelledby="def-h2">
+  <div class="wrap def-inner">
+    <div class="section-head">
+      <div class="eyebrow" data-i18n="def.eyebrow">WHAT COUNTS</div>
+      <h2 class="title" id="def-h2" style="margin-bottom:16px;" data-i18n="def.h2">「有効商談」の定義は、明確です</h2>
+      <p class="def-lead" data-i18n="def.lead">あいまいな成果でご請求することはありません。次の3条件を満たす返信のみをカウントします。</p>
+    </div>
+    <div class="def-grid">
+      <div class="def-card"><div class="def-num" aria-hidden="true">1</div><h3 data-i18n="def.card1.title">明確な関心</h3><p data-i18n="def.card1.desc">「詳しく聞きたい」という、先方からの明確な意思表示があること。</p></div>
+      <div class="def-card"><div class="def-num" aria-hidden="true">2</div><h3 data-i18n="def.card2.title">自発的な行動</h3><p data-i18n="def.card2.desc">面談・通話のご希望、または連絡先のご提示など、次の一歩があること。</p></div>
+      <div class="def-card"><div class="def-num" aria-hidden="true">3</div><h3 data-i18n="def.card3.title">具体的なニーズ</h3><p data-i18n="def.card3.desc">御社のサービスに対する実需にもとづくお問い合わせであること。</p></div>
+    </div>
+    <div class="def-banner">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
+      <span data-i18n-html="def.banner">メールで<span class="u">面談のお約束が確定</span>した時点で、有効商談1件。証跡として返信原文をそのままお渡しします。</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRICE ============ -->
+<section aria-labelledby="price-h2">
+  <div class="wrap price-inner">
+    <div class="section-head" style="margin-bottom:52px;">
+      <div class="eyebrow" data-i18n="price.eyebrow">PRICING</div>
+      <h2 class="title" id="price-h2" data-i18n="price.h2">成果が出るまで、¥0。</h2>
+    </div>
+    <div class="price-card">
+      <div class="price-card-top">
+        <div class="label" data-i18n="price.label">完全成果報酬</div>
+        <div class="amount-row">
+          <span class="amount">¥29,800</span>
+          <span class="unit" data-i18n="price.unit">／ 有効商談1件（税別）</span>
+        </div>
+        <div class="price-pill" data-i18n="price.pill">月5件プラン ─ 有効商談は月間5件まで、確実にご対応</div>
+        <div class="price-note" data-i18n="price.note">成果が5件でも、お支払いは最大 ¥149,000／月。成果ゼロの月は ¥0 です。</div>
+      </div>
+      <div class="price-breakdown">
+        <div><div class="zero">¥0</div><div class="zero-label" data-i18n="price.zero1">初期費用</div></div>
+        <div><div class="zero">¥0</div><div class="zero-label" data-i18n="price.zero2">月額固定費</div></div>
+        <div><div class="zero">¥0</div><div class="zero-label" data-i18n="price.zero3">調査・リスト・配信</div></div>
+      </div>
+    </div>
+    <p class="price-foot" data-i18n="price.foot">受注1件の価値は、この数十倍。リスクゼロで、商談を見てからお支払いください。</p>
+  </div>
+</section>
+
+<!-- ============ FLOW ============ -->
+<section class="flow" id="gb-flow" aria-labelledby="flow-h2">
+  <div class="flow-inner">
+    <div class="section-head" style="margin-bottom:20px;">
+      <div class="eyebrow" data-i18n="flow.eyebrow">HOW IT WORKS</div>
+      <h2 class="title" id="flow-h2" data-i18n="flow.h2">ご利用の流れ</h2>
+    </div>
+    <div class="legend">
+      <span class="item"><span class="chip chip-customer" aria-hidden="true"></span><span data-i18n="flow.legendCustomer">お客様が動く</span></span>
+      <span class="item"><span class="chip chip-company" aria-hidden="true"></span><span data-i18n="flow.legendCompany">当社が実行</span></span>
+    </div>
+    <ol class="flow-steps">
+      <li class="flow-step"><div class="flow-card"><div class="top"><span class="num" aria-hidden="true">01</span><span class="role-badge role-customer" data-i18n="flow.step1.role">お客様</span></div><div class="ftitle" data-i18n="flow.step1.title">ターゲット像のご提供</div><div class="fdesc" data-i18n="flow.step1.desc">理想の顧客条件を教えてください（約15分）。</div></div><svg class="flow-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></li>
+      <li class="flow-step"><div class="flow-card"><div class="top"><span class="num" aria-hidden="true">02</span><span class="role-badge role-company" data-i18n="flow.step2.role">当社</span></div><div class="ftitle" data-i18n="flow.step2.title">企業リストの生成</div><div class="fdesc" data-i18n="flow.step2.desc">500万社DBから調査し、合致理由つきでリスト化。</div></div><svg class="flow-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></li>
+      <li class="flow-step"><div class="flow-card"><div class="top"><span class="num" aria-hidden="true">03</span><span class="role-badge role-customer" data-i18n="flow.step3.role">お客様</span></div><div class="ftitle" data-i18n="flow.step3.title">リストのご確認</div><div class="fdesc" data-i18n="flow.step3.desc">外したい企業を除くだけ。文面も当社がご用意。</div></div><svg class="flow-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></li>
+      <li class="flow-step"><div class="flow-card"><div class="top"><span class="num" aria-hidden="true">04</span><span class="role-badge role-company" data-i18n="flow.step4.role">当社</span></div><div class="ftitle" data-i18n="flow.step4.title">メール配信</div><div class="fdesc" data-i18n="flow.step4.desc">御社名義で、法令に準拠し丁寧に配信します。</div></div><svg class="flow-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></li>
+      <li class="flow-step"><div class="flow-card"><div class="top"><span class="num" aria-hidden="true">05</span><span class="role-badge role-company" data-i18n="flow.step5.role">当社</span></div><div class="ftitle" data-i18n="flow.step5.title">有効商談を直送</div><div class="fdesc" data-i18n="flow.step5.desc">面談確定の返信を、原文つきで48時間以内に。</div></div><svg class="flow-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></li>
+      <li class="flow-step"><div class="flow-card"><div class="top"><span class="num" aria-hidden="true">06</span><span class="role-badge role-customer" data-i18n="flow.step6.role">お客様</span></div><div class="ftitle" data-i18n="flow.step6.title">月次精算</div><div class="fdesc" data-i18n="flow.step6.desc">成果の分だけ。商談ゼロの月は¥0です。</div></div></li>
+    </ol>
+    <p class="flow-foot" data-i18n-html="flow.foot">リストも文面も当社がご用意。御社は<strong>ご確認いただくだけ</strong>です。送信は御社確認済みリストのみ・特定電子メール法に準拠して運用します。</p>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="gb-contact" aria-labelledby="contact-h2">
+  <div class="wrap contact-inner">
+    <div class="contact-left">
+      <div class="eyebrow" data-i18n="contact.eyebrow">CONTACT</div>
+      <h2 id="contact-h2" data-i18n-html="contact.h2">まずは、お気軽に<br>ご相談ください</h2>
+      <p class="lead" data-i18n-html="contact.lead">ご準備いただくのはターゲット像のみ（約15分）。<br>あとは、すべて当社にお任せください。</p>
+      <div class="contact-item">
+        <span class="contact-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg></span>
+        <div><div class="contact-main"><a href="tel:0335272828">03-3527-2828</a></div><div class="contact-sub" data-i18n="contact.phoneSub">お電話でのご相談</div></div>
+      </div>
+      <div class="contact-item">
+        <span class="contact-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg></span>
+        <div><div class="contact-main" style="font-size:17px;"><a href="mailto:sales@gbase.ai">sales@gbase.ai</a></div><div class="contact-sub" data-i18n="contact.emailSub">メールでのご相談</div></div>
+      </div>
+    </div>
+
+    <div class="contact-form">
+      <form id="contact-form" class="form-card" novalidate>
+        <div class="field">
+          <label for="companyName" data-i18n="form.labelCompany">会社名 <span class="req" aria-hidden="true">*</span></label>
+          <input id="companyName" name="companyName" type="text" required aria-required="true" aria-describedby="companyName-error" data-i18n-attr="placeholder:form.placeholderCompany" placeholder="株式会社◯◯">
+          <span id="companyName-error" class="field-error" role="alert" data-i18n="form.errorCompany">会社名をご入力ください。</span>
+        </div>
+        <div class="field">
+          <label for="contactName" data-i18n="form.labelName">お名前 <span class="req" aria-hidden="true">*</span></label>
+          <input id="contactName" name="contactName" type="text" required aria-required="true" aria-describedby="contactName-error" data-i18n-attr="placeholder:form.placeholderName" placeholder="山田 太郎">
+          <span id="contactName-error" class="field-error" role="alert" data-i18n="form.errorName">お名前をご入力ください。</span>
+        </div>
+        <div class="field">
+          <label for="email" data-i18n="form.labelEmail">メールアドレス <span class="req" aria-hidden="true">*</span></label>
+          <input id="email" name="email" type="email" required aria-required="true" aria-describedby="email-error" data-i18n-attr="placeholder:form.placeholderEmail" placeholder="taro@example.co.jp">
+          <span id="email-error" class="field-error" role="alert" data-i18n="form.errorEmail">メールアドレスをご入力ください。</span>
+        </div>
+        <div class="field">
+          <label for="message" data-i18n="form.labelMessage">ご相談内容</label>
+          <textarea id="message" name="message" data-i18n-attr="placeholder:form.placeholderMessage" placeholder="例：東京のIT企業、従業員100名以上にアプローチしたい"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary submit-btn" data-i18n="form.submit">無料相談を申し込む</button>
+        <div class="form-note" data-i18n="form.note">1営業日以内に担当者よりご連絡いたします。</div>
+      </form>
+      <div id="contact-success" class="form-card success-state" hidden>
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg>
+        <h3 data-i18n="form.successTitle">送信が完了しました</h3>
+        <p data-i18n-html="form.successBody">お問い合わせありがとうございます。<br>1営業日以内に担当者よりご連絡いたします。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap footer-inner">
+    <div>
+      <div class="footer-brand">
+        <!-- PLACEHOLDER - awaiting official logo asset, see header comment above. -->
+        <img src="assets/logo/logo-mark-substitute.png" data-i18n-attr="alt:logo.alt" alt="GBase Connect ロゴマーク" width="20" height="20">
+        <span class="word">GBaseConnect</span>
+      </div>
+      <div class="footer-meta" data-i18n-html="footer.meta">運営会社：Sparticle株式会社 ｜ サービスサイト：<a href="https://s.gbase.ai">s.gbase.ai</a></div>
+    </div>
+    <div class="footer-compliance" data-i18n-html="footer.compliance">
+      特定電子メール法に準拠 ｜ 配信停止は即時反映<br>
+      お問い合わせ：<a href="mailto:sales@gbase.ai">sales@gbase.ai</a> ／ <a href="tel:0335272828">03-3527-2828</a>
+    </div>
+  </div>
+  <div class="wrap lang-row">
+    <span class="lang-label" data-i18n="footer.langLabel">Language</span>
+    <div class="lang-switch" role="group" aria-label="言語切り替え" data-i18n-attr="aria-label:footer.langGroupLabel">
+      <button type="button" data-lang="ja" aria-current="true">日本語</button>
+      <button type="button" data-lang="zh" aria-current="false">中文</button>
+      <button type="button" data-lang="en" aria-current="false">EN</button>
+    </div>
+  </div>
+</footer>
+
+<script src="scripts/i18n.js"></script>
+<script src="scripts/form.js"></script>
+<script src="scripts/app.js"></script>
+</body>
+</html>
