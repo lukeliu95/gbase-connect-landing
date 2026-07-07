@@ -19,8 +19,13 @@
   var DICT = {
     ja: {
       meta: {
-        title: 'GBaseConnect — 売り込みを、舞い込みへ。',
-        description: '成果報酬型の新規開拓サービス。ターゲット像を教えるだけで、企業調査からメール配信、有効商談の直送まで。初期費用・月額固定費 ¥0。'
+        // SEO-optimized title/description (marketing SEO pass): keyword-bearing
+        // (成果報酬 / 営業代行 / 新規開拓代行 / アポ獲得 / リード獲得 / BtoB) but kept
+        // in the same reserved 丁寧語 tone as the rest of the JA copy. Must stay in sync
+        // with the static <title>/<meta name="description"> in index.html so the JS
+        // language pass does not revert the crawler-visible values.
+        title: '成果報酬型の営業代行・新規開拓代行｜GBase Connect',
+        description: '成果報酬型の新規開拓代行。ターゲット像を教えるだけで、AIが企業調査からメール配信、有効商談の直送まで代行します。初期費用・月額固定費¥0、有効商談1件¥29,800（税別）。BtoBのアポ獲得・リード獲得・営業代行なら GBase Connect。'
       },
       a11y: { skipLink: '本文へスキップ' },
       header: { cta: 'お問い合わせ', phoneHours: '受付：平日 10:00〜18:00' },

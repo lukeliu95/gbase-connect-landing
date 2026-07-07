@@ -1,0 +1,23 @@
+# robots.txt — GBase Connect (https://gbaseconnect.vercel.app)
+# Static landing page. All content is public and intended to be indexed.
+
+User-agent: *
+Allow: /
+
+# AI answer-engine crawlers (GEO) — explicitly welcomed.
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://gbaseconnect.vercel.app/sitemap.xml

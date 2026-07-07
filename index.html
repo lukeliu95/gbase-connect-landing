@@ -3,8 +3,137 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GBaseConnect — 売り込みを、舞い込みへ。</title>
-<meta name="description" content="成果報酬型の新規開拓サービス。ターゲット像を教えるだけで、企業調査からメール配信、有効商談の直送まで。初期費用・月額固定費 ¥0。">
+<title>成果報酬型の営業代行・新規開拓代行｜GBase Connect</title>
+<meta name="description" content="成果報酬型の新規開拓代行。ターゲット像を教えるだけで、AIが企業調査からメール配信、有効商談の直送まで代行します。初期費用・月額固定費¥0、有効商談1件¥29,800（税別）。BtoBのアポ獲得・リード獲得・営業代行なら GBase Connect。">
+
+<!-- ============ SEO / crawler metadata (added in the marketing SEO pass) ============
+     Static-only: no backend. The visible commercial copy (pricing, the 3 effective-meeting
+     conditions, the 6-step flow, contact details, Sparticle株式会社) is unchanged; this block
+     only adds <head> metadata + structured data. Canonical = current Vercel production URL. -->
+<link rel="canonical" href="https://gbaseconnect.vercel.app/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#f72a48">
+<meta name="format-detection" content="telephone=no">
+
+<!-- Open Graph (Slack / LINE / X / Facebook share cards) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GBase Connect">
+<meta property="og:title" content="成果報酬型の営業代行・新規開拓代行｜GBase Connect">
+<meta property="og:description" content="ターゲット像を教えるだけで、AIが企業調査からメール配信、有効商談の直送まで代行。初期費用・月額固定費¥0、有効商談1件¥29,800（税別）。">
+<meta property="og:url" content="https://gbaseconnect.vercel.app/">
+<!-- PLACEHOLDER OG image: reusing the hero photo (1122x1402, 4:5) until a dedicated
+     1200x630 OG asset + the official logo are supplied. See docs/05-marketing/seo-audit.md. -->
+<meta property="og:image" content="https://gbaseconnect.vercel.app/assets/illustrations/hero-photo.jpg">
+<meta property="og:image:width" content="1122">
+<meta property="og:image:height" content="1402">
+<meta property="og:image:alt" content="笑顔で商談内容を確認する二人のビジネスパーソン">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="成果報酬型の営業代行・新規開拓代行｜GBase Connect">
+<meta name="twitter:description" content="ターゲット像を教えるだけで、AIが企業調査からメール配信、有効商談の直送まで代行。初期費用・月額固定費¥0、有効商談1件¥29,800（税別）。">
+<meta name="twitter:image" content="https://gbaseconnect.vercel.app/assets/illustrations/hero-photo.jpg">
+<meta name="twitter:image:alt" content="笑顔で商談内容を確認する二人のビジネスパーソン">
+
+<!-- Structured data (JSON-LD): Organization + Service(offer) + FAQPage.
+     All values are drawn from the real on-page copy; no ratings/reviews are fabricated. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://gbaseconnect.vercel.app/#organization",
+      "name": "Sparticle株式会社",
+      "url": "https://s.gbase.ai",
+      "logo": "https://gbaseconnect.vercel.app/assets/logo/logo-mark-substitute.png",
+      "email": "sales@gbase.ai",
+      "telephone": "+81-3-3527-2828",
+      "areaServed": "JP"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://gbaseconnect.vercel.app/#website",
+      "url": "https://gbaseconnect.vercel.app/",
+      "name": "GBase Connect",
+      "inLanguage": "ja",
+      "publisher": { "@id": "https://gbaseconnect.vercel.app/#organization" }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://gbaseconnect.vercel.app/#service",
+      "name": "GBase Connect",
+      "serviceType": "成果報酬型 新規開拓代行・営業代行サービス",
+      "description": "ターゲット像を伝えるだけで、AIが500万社の企業データベースから企業調査・リスト作成・メール配信を行い、有効商談のみを直送する成果報酬型の新規開拓代行サービス。初期費用・月額固定費は¥0。",
+      "provider": { "@id": "https://gbaseconnect.vercel.app/#organization" },
+      "areaServed": "JP",
+      "audience": {
+        "@type": "BusinessAudience",
+        "name": "BtoB企業の経営者・営業／マーケティング責任者"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "29800",
+        "priceCurrency": "JPY",
+        "description": "完全成果報酬。有効商談1件あたり¥29,800（税別）。初期費用¥0・月額固定費¥0。成果ゼロの月は¥0。",
+        "priceSpecification": {
+          "@type": "UnitPriceSpecification",
+          "price": "29800",
+          "priceCurrency": "JPY",
+          "referenceQuantity": {
+            "@type": "QuantitativeValue",
+            "value": "1",
+            "unitText": "有効商談"
+          }
+        }
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://gbaseconnect.vercel.app/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "「有効商談」の定義は何ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "次の3条件（①「詳しく聞きたい」という先方からの明確な意思表示、②面談・通話のご希望や連絡先のご提示など自発的な次の一歩、③御社サービスへの実需にもとづく具体的なお問い合わせ）を満たす返信のみをカウントします。メールで面談のお約束が確定した時点で有効商談1件とし、証跡として返信原文をそのままお渡しします。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "料金はいくらですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "完全成果報酬で、有効商談1件あたり¥29,800（税別）です。初期費用¥0・月額固定費¥0・調査／リスト／配信の費用も¥0。月5件プランでは有効商談は月間5件まで、お支払いは最大¥149,000／月です。成果ゼロの月は¥0です。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "サービスの流れを教えてください。",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "①ターゲット像のご提供（約15分）、②500万社のデータベースからの企業リスト生成、③リストのご確認（外したい企業を除くだけ）、④御社名義でのメール配信、⑤面談確定の返信を原文つきで48時間以内に直送、⑥成果の分だけの月次精算、の6ステップです。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "メール配信は法令に準拠していますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "特定電子メール法に準拠して運用します。送信は御社が確認済みのリストのみに行い、配信停止のご依頼は即時反映します。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- ============ /SEO metadata ============ -->
+
 <link rel="stylesheet" href="styles/tokens.css">
 <link rel="stylesheet" href="styles/main.css">
 <!-- Same web fonts as the existing GBaseGTM design system
