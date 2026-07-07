@@ -70,7 +70,7 @@ header {
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--gb-border);
 }
-header .bar { min-height: 72px; padding: 10px 0; display: flex; align-items: center; justify-content: space-between; gap: var(--gb-space-4); }
+header .bar { min-height: 72px; padding-top: 10px; padding-bottom: 10px; display: flex; align-items: center; justify-content: space-between; gap: var(--gb-space-4); }
 .brand { display: flex; align-items: center; gap: 10px; }
 .brand img { width: 28px; height: 28px; object-fit: contain; }
 .brand .wordmark {
@@ -121,7 +121,14 @@ header .bar { min-height: 72px; padding: 10px 0; display: flex; align-items: cen
 .btn-lg2 { height: 52px; padding: 0 28px; font: 500 15px var(--gb-font-jp); }
 
 /* ---------- Hero ---------- */
-.hero-inner { padding: 84px 0 88px; display: flex; flex-wrap: wrap; gap: var(--gb-space-9); align-items: center; }
+/* padding:Npx 0 Mpx was a 3-value shorthand -- it also sets padding-left/right to 0,
+   which (same specificity, later in source order) silently overrode .wrap's horizontal
+   padding on every one of these *-inner containers. Invisible on desktop because the
+   1120-1380px max-width block is narrower than the viewport and centers with margin:auto,
+   but at mobile widths (viewport < max-width) the block fills 100% width and headings/cards
+   render flush against the screen edge. Switched to top/bottom-only longhand everywhere so
+   .wrap's horizontal padding survives. */
+.hero-inner { padding-top: 84px; padding-bottom: 88px; display: flex; flex-wrap: wrap; gap: var(--gb-space-9); align-items: center; }
 .hero-copy { flex: 1 1 480px; min-width: 320px; }
 .hero-copy h1 {
   margin: 0 0 var(--gb-space-2);
@@ -189,14 +196,14 @@ header .bar { min-height: 72px; padding: 10px 0; display: flex; align-items: cen
 
 /* ---------- Stats bar (REQ-D02, KEEP) ---------- */
 .stats-bar { background: var(--gb-bg-soft); border-bottom: 1px solid #f0f0f2; }
-.stats-inner { padding: var(--gb-space-6) 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--gb-space-8); }
+.stats-inner { padding-top: var(--gb-space-6); padding-bottom: var(--gb-space-6); display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--gb-space-8); }
 .stat-item { display: flex; align-items: baseline; gap: 10px; }
 .stat-num { font: 800 26px var(--gb-font-latin); color: var(--gb-fg); letter-spacing: -0.01em; }
 .stat-label { font: 500 12.5px var(--gb-font-jp); color: var(--gb-fg-subtle); }
 .stat-eyebrow { font: 600 11px var(--gb-font-latin); letter-spacing: 0.24em; color: var(--gb-fg-faint); margin-right: var(--gb-space-2); }
 
 /* ---------- Why ---------- */
-.why-inner { padding: 88px 0; }
+.why-inner { padding-top: 88px; padding-bottom: 88px; }
 .section-head { text-align: center; margin-bottom: var(--gb-space-8); }
 .why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--gb-space-5); }
 .why-card { border: 1px solid var(--gb-border); border-radius: var(--gb-radius-card); padding: 28px 24px 32px; background: #fff; transition: border-color var(--gb-duration-fast) var(--gb-ease); }
@@ -210,7 +217,7 @@ header .bar { min-height: 72px; padding: 10px 0; display: flex; align-items: cen
 
 /* ---------- Definition ---------- */
 .definition { background: var(--gb-bg-soft); }
-.def-inner { padding: 88px 0; }
+.def-inner { padding-top: 88px; padding-bottom: 88px; }
 .def-lead { margin: 0; font-size: 15px; line-height: 1.9; color: var(--gb-fg-subtle); }
 .def-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--gb-space-5); margin: var(--gb-space-7) 0 var(--gb-space-6); }
 .def-card { background: #fff; border: 1px solid var(--gb-border); border-radius: var(--gb-radius-card); padding: 30px 28px; }
@@ -234,7 +241,7 @@ header .bar { min-height: 72px; padding: 10px 0; display: flex; align-items: cen
 .def-banner .u { border-bottom: 2px solid var(--gb-primary); padding-bottom: 2px; font-weight: 700; }
 
 /* ---------- Price ---------- */
-.price-inner { padding: 88px 0; }
+.price-inner { padding-top: 88px; padding-bottom: 88px; }
 .price-card { max-width: 720px; margin: 0 auto; border: 1px solid var(--gb-border); border-radius: var(--gb-radius-xl); overflow: hidden; box-shadow: var(--gb-shadow-md); }
 .price-card-top { padding: 48px 40px 40px; text-align: center; background: #fff; }
 .price-card-top .label { font: 500 14px var(--gb-font-jp); color: var(--gb-fg-subtle); margin-bottom: var(--gb-space-3); }
@@ -311,7 +318,7 @@ header .bar { min-height: 72px; padding: 10px 0; display: flex; align-items: cen
 }
 
 /* ---------- Contact ---------- */
-.contact-inner { padding: 88px 0 96px; display: flex; flex-wrap: wrap; gap: var(--gb-space-9); }
+.contact-inner { padding-top: 88px; padding-bottom: 96px; display: flex; flex-wrap: wrap; gap: var(--gb-space-9); }
 .contact-left { flex: 1 1 380px; min-width: 300px; }
 .contact-left h2 { margin: 0 0 var(--gb-space-4); font-family: var(--gb-font-jp); font-size: 34px; line-height: 1.5; font-weight: 700; color: var(--gb-fg); }
 .contact-left p.lead { margin: 0 0 var(--gb-space-7); font-size: 15px; line-height: 2; color: var(--gb-fg-subtle); }
@@ -363,7 +370,7 @@ header .bar { min-height: 72px; padding: 10px 0; display: flex; align-items: cen
 
 /* ---------- Footer ---------- */
 footer { background: var(--gb-bg-dark); }
-.footer-inner { padding: 40px 0 20px; display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--gb-space-6); }
+.footer-inner { padding-top: 40px; padding-bottom: 20px; display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--gb-space-6); }
 .footer-brand { display: flex; align-items: center; gap: var(--gb-space-2); margin-bottom: var(--gb-space-3); }
 .footer-brand img { width: 20px; height: 20px; object-fit: contain; }
 .footer-brand .word { font-size: 18px; font-weight: 800; color: #fff; font-family: var(--gb-font-latin), var(--gb-font-jp); }
@@ -375,7 +382,7 @@ footer { background: var(--gb-bg-dark); }
 .footer-compliance { font: 400 11.5px/1.9 var(--gb-font-jp); color: var(--gb-on-dark-subtle); text-align: right; }
 .footer-compliance a { color: var(--gb-on-dark-link); }
 
-.lang-row { border-top: 1px solid rgba(255, 255, 255, 0.08); padding: 16px 0 28px; display: flex; align-items: center; justify-content: flex-end; gap: 10px; flex-wrap: wrap; }
+.lang-row { border-top: 1px solid rgba(255, 255, 255, 0.08); padding-top: 16px; padding-bottom: 28px; display: flex; align-items: center; justify-content: flex-end; gap: 10px; flex-wrap: wrap; }
 .lang-label { font: 400 11px var(--gb-font-jp); color: var(--gb-on-dark-subtle); margin-right: 4px; }
 .lang-switch { display: inline-flex; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: var(--gb-radius-pill); padding: 3px; gap: 2px; }
 .lang-switch button {
@@ -400,18 +407,21 @@ footer { background: var(--gb-bg-dark); }
 @media (max-width: 767px) {
   .wrap { padding: 0 var(--gb-space-5); }
   header .bar { min-height: 58px; }
-  .phone-stack { display: none; }
-  .hero-inner { padding: 48px 0 56px; gap: var(--gb-space-7); }
+  /* Was hiding just .phone-stack (number+hours), leaving a lone phone icon with nothing
+     next to it -- pointless on a touch device. Hide the whole phone block; the number is
+     still reachable via the Contact section and footer. */
+  .phone { display: none; }
+  .hero-inner { padding-top: 48px; padding-bottom: 56px; gap: var(--gb-space-7); }
   .hero-copy h1 { font-size: 34px; }
   .hero-visual { order: -1; }
   .float-pill { right: 0; }
   h2.title { font-size: 26px; }
-  .why-inner, .def-inner, .price-inner, .contact-inner { padding: 56px 0; }
+  .why-inner, .def-inner, .price-inner, .contact-inner { padding-top: 56px; padding-bottom: 56px; }
   .price-card-top .amount { font-size: 48px; }
   .footer-inner { flex-direction: column; }
   .footer-compliance { text-align: left; }
   .lang-row { justify-content: center; }
-  .stats-inner { gap: var(--gb-space-6); padding: var(--gb-space-5) 0; flex-direction: column; }
+  .stats-inner { gap: var(--gb-space-6); padding-top: var(--gb-space-5); padding-bottom: var(--gb-space-5); flex-direction: column; }
   /* The def-banner sentence needs ~800px+ to stay on one line (desktop/tablet has room via
      the 1120px .wrap); a 375px phone doesn't, so allow it to wrap back here rather than
      forcing an overflow-scroll banner. */
