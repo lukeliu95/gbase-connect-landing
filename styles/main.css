@@ -230,7 +230,7 @@ header .bar { min-height: 72px; padding: 10px 0; display: flex; align-items: cen
 .def-card p { margin: 0; font-size: 13.5px; line-height: 1.9; color: var(--gb-fg-subtle); }
 .def-banner { background: var(--gb-bg-dark); border-radius: 16px; padding: 30px 36px; display: flex; align-items: center; justify-content: center; gap: var(--gb-space-4); flex-wrap: wrap; }
 .def-banner svg { stroke: var(--gb-on-dark-link); }
-.def-banner span { font: 500 17px/1.7 var(--gb-font-jp); color: #fff; text-align: center; max-width: 640px; }
+.def-banner span { font: 500 17px/1.7 var(--gb-font-jp); color: #fff; text-align: center; white-space: nowrap; }
 .def-banner .u { border-bottom: 2px solid var(--gb-primary); padding-bottom: 2px; font-weight: 700; }
 
 /* ---------- Price ---------- */
@@ -412,6 +412,10 @@ footer { background: var(--gb-bg-dark); }
   .footer-compliance { text-align: left; }
   .lang-row { justify-content: center; }
   .stats-inner { gap: var(--gb-space-6); padding: var(--gb-space-5) 0; flex-direction: column; }
+  /* The def-banner sentence needs ~800px+ to stay on one line (desktop/tablet has room via
+     the 1120px .wrap); a 375px phone doesn't, so allow it to wrap back here rather than
+     forcing an overflow-scroll banner. */
+  .def-banner span { white-space: normal; }
 }
 
 @media (prefers-reduced-motion: reduce) {
