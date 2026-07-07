@@ -264,20 +264,25 @@ header .bar { min-height: 72px; padding: 10px 0; display: flex; align-items: cen
 
 /* ---------- Flow ---------- */
 .flow { background: var(--gb-bg-soft); }
-.flow-inner { padding: 88px 0; max-width: 1180px; margin: 0 auto; padding-left: var(--gb-space-6); padding-right: var(--gb-space-6); }
+.flow-inner { padding: 88px 0; max-width: 1380px; margin: 0 auto; padding-left: var(--gb-space-6); padding-right: var(--gb-space-6); }
 .legend { display: flex; justify-content: center; gap: 22px; margin-bottom: var(--gb-space-8); flex-wrap: wrap; }
 .legend span.item { display: inline-flex; align-items: center; gap: 7px; font: 500 12.5px var(--gb-font-jp); color: var(--gb-fg); }
 .legend .chip { width: 12px; height: 12px; border-radius: 4px; flex: none; }
 .chip-customer { background: var(--gb-primary); }
 .chip-company { background: var(--gb-fg); }
 .flow-steps { display: flex; align-items: stretch; gap: 0; overflow-x: auto; padding-bottom: var(--gb-space-2); }
-.flow-step { display: flex; align-items: center; flex: 1 1 0; min-width: 168px; }
+/* Was align-items:center -- that centered .flow-card *within* the equal-height
+   .flow-step wrapper instead of stretching it, so cards with shorter text (03-06)
+   rendered visibly shorter than cards with longer text (01-02) even though their
+   wrappers were the same height. align-items:stretch makes the visible card fill
+   the wrapper, so all 6 boxes line up top and bottom. */
+.flow-step { display: flex; align-items: stretch; flex: 1 1 0; min-width: 168px; }
 .flow-card {
   flex: 1;
   background: #fff;
   border: 1px solid var(--gb-border);
   border-radius: var(--gb-radius-card);
-  padding: 24px 18px 20px;
+  padding: 24px 12px 20px;
   display: flex;
   flex-direction: column;
   gap: var(--gb-space-3);
