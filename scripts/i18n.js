@@ -45,7 +45,8 @@
         meetingsNum: '月 20〜30件',
         meetingsLabel: '先方発の商談',
         volumeNum: '1日 4,000通',
-        volumeLabel: '自動配信処理量'
+        volumeLabel: '自動配信処理量',
+        note: '※直近の運用実績です。業種・配信規模により変動します。'
       },
       why: {
         eyebrow: 'WHY WE CAN DO IT',
@@ -88,13 +89,18 @@
         eyebrow: 'PRICING',
         h2: '成果が出るまで、¥0。',
         label: '完全成果報酬',
+        launchBadge: 'リリース記念価格',
         unit: '／ 有効商談1件（税別）',
+        taxIncl: '（税込 ¥32,780）',
         pill: '月5件プラン ─ 有効商談は月間5件まで、確実にご対応',
-        note: '成果が5件でも、お支払いは最大 ¥149,000／月。成果ゼロの月は ¥0 です。',
+        note: '成果が5件でも、お支払いは最大 ¥149,000／月（税込 ¥163,900）。成果ゼロの月は ¥0 です。',
         zero1: '初期費用',
         zero2: '月額固定費',
         zero3: '調査・リスト・配信',
-        foot: '受注1件の価値は、この数十倍。リスクゼロで、商談を見てからお支払いください。'
+        terms: '最低契約期間の縛りなし・解約金 ¥0。成果報酬以外の費用は一切発生しません。',
+        foot: '受注1件の価値は、この数十倍。リスクゼロで、商談を見てからお支払いください。',
+        enterprise: '月10件以上・カスタム要件をご希望の場合は、個別にお見積りいたします。',
+        launchNote: '※リリース記念価格のため、料金は改定される場合があります。改定の際は事前にご案内します。'
       },
       flow: {
         eyebrow: 'HOW IT WORKS',
@@ -165,7 +171,8 @@
         meetingsNum: '月 20〜30件',
         meetingsLabel: '客户方主动发起的商谈',
         volumeNum: '每日 4,000封',
-        volumeLabel: '自动配信处理量'
+        volumeLabel: '自动配信处理量',
+        note: '※为近期运营实绩，因行业与配信规模而有所不同。'
       },
       why: {
         eyebrow: '为何我们能做到',
@@ -208,13 +215,18 @@
         eyebrow: '价格方案',
         h2: '在产出成果之前，¥0。',
         label: '完全成果报酬制',
+        launchBadge: '上线纪念价',
         unit: '／ 每个有效商谈1件（不含税）',
+        taxIncl: '（含税 ¥32,780）',
         pill: '月5件方案 ─ 每月最多5件有效商谈，确保稳妥对应',
-        note: '即使产生5件成果，每月最高支付 ¥149,000。零成果的月份为 ¥0。',
+        note: '即使产生5件成果，每月最高支付 ¥149,000（含税 ¥163,900）。零成果的月份为 ¥0。',
         zero1: '初期费用',
         zero2: '月度固定费',
         zero3: '调研·名单·配信',
-        foot: '一笔订单的价值，是这个费用的数十倍。零风险，请在看到商谈成果后再付款。'
+        terms: '无最低合约期限制・解约金 ¥0。除成果报酬外，不产生任何其他费用。',
+        foot: '一笔订单的价值，是这个费用的数十倍。零风险，请在看到商谈成果后再付款。',
+        enterprise: '如需每月10件以上或定制方案，欢迎单独垂询报价。',
+        launchNote: '※现为上线纪念价，价格今后可能调整。如有调整，将提前通知签约客户。'
       },
       flow: {
         eyebrow: '服务流程',
@@ -285,7 +297,8 @@
         meetingsNum: '20–30 / month',
         meetingsLabel: 'Prospect-initiated meetings',
         volumeNum: '4,000 / day',
-        volumeLabel: 'Automated email volume'
+        volumeLabel: 'Automated email volume',
+        note: '※Recent operating results. Varies by industry and delivery volume.'
       },
       why: {
         eyebrow: 'WHY WE CAN DO IT',
@@ -328,13 +341,18 @@
         eyebrow: 'PRICING',
         h2: '¥0 Until Results Are Delivered.',
         label: '100% Performance-Based',
+        launchBadge: 'Launch Pricing',
         unit: '/ per effective meeting (excl. tax)',
+        taxIncl: '(¥32,780 incl. tax)',
         pill: 'Up to 5 per Month — we reliably handle up to 5 effective meetings monthly',
-        note: 'Even with 5 results, your maximum monthly payment is ¥149,000. Zero results means ¥0.',
+        note: 'Even with 5 results, your maximum monthly payment is ¥149,000 (¥163,900 incl. tax). Zero results means ¥0.',
         zero1: 'Setup Fee',
         zero2: 'Monthly Fee',
         zero3: 'Research, Lists & Delivery',
-        foot: 'The value of a single closed deal is many times this cost. With zero risk, pay only after you’ve seen the meeting.'
+        terms: 'No minimum contract term, no cancellation fee. No costs beyond the performance fee — ever.',
+        foot: 'The value of a single closed deal is many times this cost. With zero risk, pay only after you’ve seen the meeting.',
+        enterprise: 'Need more than 5 meetings a month, or custom requirements? Ask us for a tailored quote.',
+        launchNote: '※Launch pricing — rates may be revised in the future. Existing clients will always be notified in advance.'
       },
       flow: {
         eyebrow: 'HOW IT WORKS',

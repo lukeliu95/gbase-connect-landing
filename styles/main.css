@@ -201,6 +201,7 @@ header .bar { min-height: 72px; padding-top: 10px; padding-bottom: 10px; display
 .stat-num { font: 800 26px var(--gb-font-latin); color: var(--gb-fg); letter-spacing: -0.01em; }
 .stat-label { font: 500 12.5px var(--gb-font-jp); color: var(--gb-fg-subtle); }
 .stat-eyebrow { font: 600 11px var(--gb-font-latin); letter-spacing: 0.24em; color: var(--gb-fg-faint); margin-right: var(--gb-space-2); }
+.stat-note { flex-basis: 100%; text-align: center; margin-top: calc(-1 * var(--gb-space-4)); font: 400 11.5px var(--gb-font-jp); color: var(--gb-fg-faint); }
 
 /* ---------- Why ---------- */
 .why-inner { padding-top: 88px; padding-bottom: 88px; }
@@ -262,6 +263,10 @@ header .bar { min-height: 72px; padding-top: 10px; padding-bottom: 10px; display
   text-align: center;
 }
 .price-note { font: 400 12.5px var(--gb-font-jp); color: var(--gb-fg-faint); margin-top: var(--gb-space-3); }
+.launch-badge { display: inline-block; margin-top: var(--gb-space-2); padding: 4px 14px; border-radius: var(--gb-radius-pill); background: var(--gb-primary-soft-tint); color: var(--gb-cta-bg); font: 700 12px var(--gb-font-jp); letter-spacing: 0.02em; }
+.tax-incl { margin-top: var(--gb-space-2); font: 500 13px var(--gb-font-jp); color: var(--gb-fg-subtle); }
+.price-terms { padding: 14px 24px; text-align: center; border-top: 1px solid #f0f0f2; background: #fff; font: 500 13px var(--gb-font-jp); color: var(--gb-fg-subtle); }
+.price-foot-sub { text-align: center; margin: var(--gb-space-3) 0 0; font-size: 12.5px; color: var(--gb-fg-faint); line-height: 1.9; }
 .price-breakdown { display: grid; grid-template-columns: 1fr 1fr 1fr; border-top: 1px solid #f0f0f2; background: var(--gb-bg-soft); }
 .price-breakdown div { padding: 22px 12px; text-align: center; border-right: 1px solid #f0f0f2; }
 .price-breakdown div:last-child { border-right: none; }
